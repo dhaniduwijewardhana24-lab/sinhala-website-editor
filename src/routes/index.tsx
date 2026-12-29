@@ -1,23 +1,48 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { BeforeAfter } from "@/components/before-after";
+import { ConciergeProvider } from "@/components/concierge-provider";
+import { Hero } from "@/components/hero";
+import { InvestmentCalculator } from "@/components/investment-calculator";
+import { ReviewsFaq } from "@/components/reviews-faq";
+import { RoofStudio } from "@/components/roof-studio";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
+import { SystemsBento } from "@/components/systems-bento";
+import { TrustStrip } from "@/components/trust-strip";
+
+const TITLE = "SW Developers | Architectural Roofing & 3D Roof Studio";
+const DESCRIPTION =
+  "GAF Master Elite® architectural roofing for luxury estates across Texas and the UK. Explore our interactive 3D Drone Roof Studio, compare 10 signature roof colours, and get an instant investment estimate.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <ConciergeProvider>
+      <SiteHeader />
+      <main>
+        <Hero />
+        <TrustStrip />
+        <RoofStudio />
+        <BeforeAfter />
+        <SystemsBento />
+        <InvestmentCalculator />
+        <ReviewsFaq />
+      </main>
+      <SiteFooter />
+    </ConciergeProvider>
   );
 }
